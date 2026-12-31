@@ -3,7 +3,12 @@ import jwt from "jsonwebtoken"
 import { getDB } from "./mongodb"
 import { ObjectId } from "mongodb"
 
-const JWT_SECRET = process.env.JWT_SECRET || "aura-ai-jwt-secret-dev"
+/** sem uma chave própria o sistema não assina nem aceita sessões: uma chave padrão no código deixaria qualquer um entrar */
+export function jwtSecret(): string {
+  const secret = process.env.JWT_SECRET
+  if (!secret || secret.length < 16) throw new Error("Configure JWT_SECRET com pelo menos 16 caracteres")
+  return secret
+}
 
 export interface AuthUser {
   id: string
@@ -13,12 +18,14 @@ export interface AuthUser {
 }
 
 export function signToken(payload: { id: string; email: string }) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" })
+  return jwt.sign(payload, jwtSecret(), { expiresIn: "7d" })
 }
 
 export function verifyToken(token: string): { id: string; email: string } | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as { id: string; email: string }
+    const data = jwt.verify(token, jwtSecret()) as { id: string; email: string; purpose?: string }
+    // o token de redefinir senha não serve para entrar
+    return data.purpose ? null : data
   } catch {
     return null
   }

@@ -2,14 +2,14 @@ import { NextRequest, NextResponse } from "next/server"
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 import { getDB } from "@/lib/mongodb"
+import { jwtSecret } from "@/lib/auth"
 
-const JWT_SECRET = process.env.JWT_SECRET || "aura-ai-jwt-secret-dev"
 
 export async function POST(request: NextRequest) {
   try {
     const { token, password } = await request.json()
 
-    if (!token || !password) {
+    if (typeof token !== "string" || typeof password !== "string" || !token || !password) {
       return NextResponse.json({ error: "Token e nova senha obrigatórios" }, { status: 400 })
     }
 
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Senha deve ter pelo menos 6 caracteres" }, { status: 400 })
     }
 
-    const decoded = jwt.verify(token, JWT_SECRET) as { id: string; purpose: string }
+    const decoded = jwt.verify(token, jwtSecret()) as { id: string; purpose: string }
     if (decoded.purpose !== "reset") {
       return NextResponse.json({ error: "Token inválido" }, { status: 400 })
     }

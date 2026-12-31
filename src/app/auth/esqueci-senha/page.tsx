@@ -26,9 +26,6 @@ export default function ForgotPasswordPage() {
       const data = await res.json()
       if (res.ok) {
         setSent(true)
-        if (data.resetLink) {
-          toast.success(data.message)
-        }
       } else {
         toast.error(data.error || "Erro ao enviar")
       }

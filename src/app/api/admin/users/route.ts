@@ -50,6 +50,9 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   const auth = await requireAuth(request)
   if (auth instanceof NextResponse) return auth
+  if (auth.tipo !== "admin") {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 403 })
+  }
 
   try {
     const db = await getDB()
@@ -73,10 +76,13 @@ export async function GET(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   const auth = await requireAuth(request)
   if (auth instanceof NextResponse) return auth
+  if (auth.tipo !== "admin") {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 403 })
+  }
 
   try {
     const { userId, tipo } = await request.json()
-    if (!userId || !tipo) {
+    if (!userId || !["user", "admin"].includes(tipo)) {
       return NextResponse.json({ error: "userId e tipo obrigatórios" }, { status: 400 })
     }
     const db = await getDB()

@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
   try {
     const { nome, email, password } = await request.json()
 
-    if (!nome || !email || !password) {
+    if (typeof nome !== "string" || typeof email !== "string" || typeof password !== "string" || !nome || !email || !password) {
       return NextResponse.json({ error: "Todos os campos são obrigatórios" }, { status: 400 })
     }
 

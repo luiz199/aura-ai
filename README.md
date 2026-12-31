@@ -30,9 +30,12 @@ Crie um arquivo `.env.local`:
 MONGODB_URI=
 JWT_SECRET=
 OPENAI_API_KEY=
+RESEND_API_KEY=
+EMAIL_FROM=
+SITE_URL=
 ```
 
-`JWT_SECRET` precisa ser uma frase longa e só sua.
+`JWT_SECRET` é obrigatória e precisa ter pelo menos 16 caracteres. `RESEND_API_KEY` e `EMAIL_FROM` ligam a recuperação de senha por email; sem elas, esse recurso fica desligado.
 
 ```bash
 npm run dev
