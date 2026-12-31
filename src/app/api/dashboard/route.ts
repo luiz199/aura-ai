@@ -54,7 +54,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Daily conversation counts for the last 7 days
-    const diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "S\u00e1b"]
+    const diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
     const chartData: { name: string; conversas: number; ia: number }[] = []
     for (let i = 6; i >= 0; i--) {
       const d = new Date(today)
@@ -91,8 +91,8 @@ function formatRelativeTime(date: Date): string {
   const diff = Date.now() - new Date(date).getTime()
   const mins = Math.floor(diff / 60000)
   if (mins < 1) return "agora"
-  if (mins < 60) return `${mins} min atr\u00e1s`
+  if (mins < 60) return `${mins} min atrás`
   const hours = Math.floor(mins / 60)
-  if (hours < 24) return `${hours}h atr\u00e1s`
-  return `${Math.floor(hours / 24)}d atr\u00e1s`
+  if (hours < 24) return `${hours}h atrás`
+  return `${Math.floor(hours / 24)}d atrás`
 }

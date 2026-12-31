@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   try {
     const { ids, data } = await request.json()
     if (!Array.isArray(ids) || ids.length === 0 || !data) {
-      return NextResponse.json({ error: "IDs e dados obrigat\u00f3rios" }, { status: 400 })
+      return NextResponse.json({ error: "IDs e dados obrigatórios" }, { status: 400 })
     }
 
     const update: Record<string, any> = {}

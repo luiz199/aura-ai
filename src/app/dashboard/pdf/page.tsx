@@ -7,12 +7,12 @@ import {
 } from "lucide-react"
 
 const tools = [
-  { icon: Layers, label: "Mesclar PDFs", desc: "Junte v\u00e1rios PDFs em um s\u00f3" },
-  { icon: Scissors, label: "Dividir PDF", desc: "Separe p\u00e1ginas individuais" },
+  { icon: Layers, label: "Mesclar PDFs", desc: "Junte vários PDFs em um só" },
+  { icon: Scissors, label: "Dividir PDF", desc: "Separe páginas individuais" },
   { icon: FileDown, label: "Comprimir", desc: "Reduza o tamanho do arquivo" },
   { icon: Lock, label: "Proteger", desc: "Adicione senha ao PDF" },
   { icon: Unlock, label: "Desproteger", desc: "Remova a senha do PDF" },
-  { icon: Image, label: "PDF para Imagem", desc: "Converta p\u00e1ginas em imagens" },
+  { icon: Image, label: "PDF para Imagem", desc: "Converta páginas em imagens" },
   { icon: ScanEye, label: "OCR", desc: "Reconhecimento de texto" },
   { icon: Stamp, label: "Assinar", desc: "Adicione assinatura digital" },
 ]
@@ -24,7 +24,7 @@ export default function PDFPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-gradient tracking-tight">Editor de PDF</h1>
-            <p className="text-sm text-white/30 mt-0.5">Ferramentas completas da Secretaria de Educa\u00e7\u00e3o</p>
+            <p className="text-sm text-white/30 mt-0.5">Ferramentas completas da Secretaria de Educação</p>
           </div>
           <a href="https://pdf.see.ac.gov.br/?lang=pt_BR" target="_blank" rel="noopener noreferrer"
             className="btn-neon text-xs sm:text-sm px-4 sm:px-6 py-3 sm:py-3 flex items-center gap-2">
@@ -41,7 +41,7 @@ export default function PDFPage() {
         <h2 className="text-lg sm:text-xl font-bold text-white/90 mb-2">Editor de PDF Online</h2>
         <p className="text-sm text-white/40 max-w-lg mx-auto mb-6">
           Editor gratuito do governo do Acre com ferramentas para mesclar, dividir, comprimir,
-          proteger, assinar e converter PDFs. Para usar, clique no bot\u00e3o abaixo.
+          proteger, assinar e converter PDFs. Para usar, clique no botão abaixo.
         </p>
         <a href="https://pdf.see.ac.gov.br/?lang=pt_BR" target="_blank" rel="noopener noreferrer"
           className="btn-neon text-sm px-8 py-3 inline-flex items-center gap-2">
@@ -50,7 +50,7 @@ export default function PDFPage() {
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-        <h3 className="text-sm font-semibold text-white/70 mb-4">Ferramentas dispon\u00edveis</h3>
+        <h3 className="text-sm font-semibold text-white/70 mb-4">Ferramentas disponíveis</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {tools.map((tool, i) => (
             <motion.div key={tool.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.05 }}

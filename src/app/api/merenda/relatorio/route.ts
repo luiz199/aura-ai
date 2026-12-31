@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     doc.setFontSize(10)
     doc.setTextColor(100)
     doc.setFont("helvetica", "normal")
-    doc.text("Relat\u00f3rio de Merenda Escolar", pageWidth / 2, 33, { align: "center" })
+    doc.text("Relatório de Merenda Escolar", pageWidth / 2, 33, { align: "center" })
 
     const dataStr = `${hoje.toLocaleDateString("pt-BR")} ${hoje.toLocaleTimeString("pt-BR")}`
     doc.setFontSize(8)

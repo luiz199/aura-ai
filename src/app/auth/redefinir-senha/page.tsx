@@ -28,7 +28,7 @@ function ResetForm() {
     e.preventDefault()
     if (!password || !confirmPassword) { toast.error("Preencha todos os campos"); return }
     if (password.length < 6) { toast.error("Senha deve ter pelo menos 6 caracteres"); return }
-    if (password !== confirmPassword) { toast.error("Senhas n\u00e3o conferem"); return }
+    if (password !== confirmPassword) { toast.error("Senhas não conferem"); return }
     setIsLoading(true)
     try {
       const res = await fetch("/api/auth/reset-password", {
@@ -64,12 +64,12 @@ function ResetForm() {
             <Sparkles className="w-8 h-8 text-neon-cyan" />
           </div>
           <h1 className="text-3xl font-bold text-gradient">AURA AI</h1>
-          <p className="text-sm text-white/30 mt-1">{t?.app?.subtitle || "Intelig\u00eancia Artificial Premium"}</p>
+          <p className="text-sm text-white/30 mt-1">{t?.app?.subtitle || "Inteligência Artificial Premium"}</p>
         </div>
 
         {!token ? (
           <div className="glass-card p-6 text-center">
-            <p className="text-white/50 text-sm">{t?.auth?.linkInvalido || "Link inv\u00e1lido ou expirado. Solicite um novo link de recupera\u00e7\u00e3o."}</p>
+            <p className="text-white/50 text-sm">{t?.auth?.linkInvalido || "Link inválido ou expirado. Solicite um novo link de recuperação."}</p>
             <Link href="/auth/esqueci-senha" className="inline-flex items-center gap-2 text-xs text-neon-cyan hover:text-neon-cyan/70 transition-colors mt-4">
               <ArrowLeft className="w-3 h-3" /> {t?.auth?.solicitarNovoLink || "Solicitar novo link"}
             </Link>
@@ -91,7 +91,7 @@ function ResetForm() {
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
                 <input id="password" type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)}
-                  className="input-neon pl-10 pr-10" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" />
+                  className="input-neon pl-10 pr-10" placeholder="••••••••" />
                 <button type="button" onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/20 hover:text-white/50 transition-colors p-1 min-h-[44px] min-w-[44px] flex items-center justify-center">
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -103,7 +103,7 @@ function ResetForm() {
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
                 <input id="confirmPassword" type={showPassword ? "text" : "password"} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="input-neon pl-10" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022" />
+                  className="input-neon pl-10" placeholder="••••••••" />
               </div>
             </div>
             <button type="submit" disabled={isLoading}

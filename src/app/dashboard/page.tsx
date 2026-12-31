@@ -20,7 +20,7 @@ const defaultChartData = [
   { name: "Qua", conversas: 0, usuarios: 0, ia: 0 },
   { name: "Qui", conversas: 0, usuarios: 0, ia: 0 },
   { name: "Sex", conversas: 0, usuarios: 0, ia: 0 },
-  { name: "S\u00e1b", conversas: 0, usuarios: 0, ia: 0 },
+  { name: "Sáb", conversas: 0, usuarios: 0, ia: 0 },
   { name: "Dom", conversas: 0, usuarios: 0, ia: 0 },
 ]
 
@@ -54,12 +54,12 @@ export default function DashboardPage() {
           if (alerts.vencidos > 0) {
             toast(
               `${alerts.vencidos} produto(s) vencido(s) na merenda!`,
-              { icon: "\u26A0\uFE0F", duration: 5000 },
+              { icon: "⚠\uFE0F", duration: 5000 },
             )
           } else if (alerts.venceHoje > 0) {
             toast(
               `${alerts.venceHoje} produto(s) vence(m) hoje!`,
-              { icon: "\u23F0", duration: 4000 },
+              { icon: "⏰", duration: 4000 },
             )
           }
         }
@@ -75,7 +75,7 @@ export default function DashboardPage() {
     { label: "Conversas Hoje", value: data?.conversasHoje ?? 0, icon: MessageSquareText, color: "from-neon-cyan/20 to-transparent", border: "border-neon-cyan/20" },
     { label: "Total de Conversas", value: data?.totalConversas ?? 0, icon: MessageSquareText, color: "from-neon-purple/20 to-transparent", border: "border-neon-purple/20" },
     { label: "Produtos na Merenda", value: data?.totalProdutos ?? 0, icon: Package, color: "from-neon-green/20 to-transparent", border: "border-neon-green/20" },
-    { label: "Tempo M\u00e9dio", value: data?.tempoMedio || "\u2014", icon: Clock, color: "from-neon-cyan/20 to-transparent", border: "border-neon-cyan/20" },
+    { label: "Tempo Médio", value: data?.tempoMedio || "—", icon: Clock, color: "from-neon-cyan/20 to-transparent", border: "border-neon-cyan/20" },
   ]
 
   return (
@@ -85,7 +85,7 @@ export default function DashboardPage() {
           {t?.dashboard?.title || "Dashboard"}
         </motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-sm text-white/30 mt-1">
-          {t?.dashboard?.subtitle || "Vis\u00e3o geral do seu assistente inteligente"}
+          {t?.dashboard?.subtitle || "Visão geral do seu assistente inteligente"}
         </motion.p>
       </div>
 

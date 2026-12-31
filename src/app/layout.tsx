@@ -4,8 +4,8 @@ import { Providers } from "@/components/Providers"
 import { PWARegister } from "@/components/PWARegister"
 
 export const metadata: Metadata = {
-  title: "AURA AI - Intelig\u00eancia Artificial Premium",
-  description: "Assistente virtual de \u00faltima gera\u00e7\u00e3o com IA avan\u00e7ada",
+  title: "AURA AI - Inteligência Artificial Premium",
+  description: "Assistente virtual de última geração com IA avançada",
   applicationName: "AURA AI",
   appleWebApp: {
     capable: true,
@@ -13,15 +13,15 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   openGraph: {
-    title: "AURA AI - Intelig\u00eancia Artificial Premium",
-    description: "Assistente virtual de \u00faltima gera\u00e7\u00e3o com IA avan\u00e7ada",
+    title: "AURA AI - Inteligência Artificial Premium",
+    description: "Assistente virtual de última geração com IA avançada",
     type: "website",
     siteName: "AURA AI",
   },
   twitter: {
     card: "summary_large_image",
     title: "AURA AI",
-    description: "Assistente virtual de \u00faltima gera\u00e7\u00e3o com IA avan\u00e7ada",
+    description: "Assistente virtual de última geração com IA avançada",
   },
   icons: {
     icon: [

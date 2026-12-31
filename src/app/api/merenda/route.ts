@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
   try {
     const { nome, expiryDate, quantidade, categoria } = await request.json()
     if (!nome || !expiryDate) {
-      return NextResponse.json({ error: "Nome e data de validade s\u00e3o obrigat\u00f3rios" }, { status: 400 })
+      return NextResponse.json({ error: "Nome e data de validade são obrigatórios" }, { status: 400 })
     }
 
     const db = await getDB()

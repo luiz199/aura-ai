@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   try {
     const { ids } = await request.json()
     if (!Array.isArray(ids) || ids.length === 0) {
-      return NextResponse.json({ error: "IDs obrigat\u00f3rios" }, { status: 400 })
+      return NextResponse.json({ error: "IDs obrigatórios" }, { status: 400 })
     }
 
     const db = await getDB()

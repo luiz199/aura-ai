@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
     const { nome, email, password } = await request.json()
 
     if (!nome || !email || !password) {
-      return NextResponse.json({ error: "Todos os campos s\u00e3o obrigat\u00f3rios" }, { status: 400 })
+      return NextResponse.json({ error: "Todos os campos são obrigatórios" }, { status: 400 })
     }
 
     if (password.length < 6) {
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     const existing = await db.collection("users").findOne({ email })
 
     if (existing) {
-      return NextResponse.json({ error: "Email j\u00e1 cadastrado" }, { status: 400 })
+      return NextResponse.json({ error: "Email já cadastrado" }, { status: 400 })
     }
 
     const hashedPassword = await bcrypt.hash(password, 10)

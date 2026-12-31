@@ -28,7 +28,7 @@ interface ProductForm {
 }
 
 const emptyForm: ProductForm = { nome: "", expiryDate: "", quantidade: 1, categoria: "Geral" }
-const CATEGORIAS = ["Geral", "Latic\u00ednios", "Gr\u00e3os", "Bebidas", "Frutas", "Carnes", "Hortifr\u00fati", "Padaria", "Higiene"]
+const CATEGORIAS = ["Geral", "Laticínios", "Grãos", "Bebidas", "Frutas", "Carnes", "Hortifrúti", "Padaria", "Higiene"]
 
 function getStatus(d: string) {
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0)
@@ -157,7 +157,7 @@ export default function MerendaPage() {
     try {
       const token = localStorage.getItem("aura_token")
       const res = await fetch(`/api/merenda/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } })
-      if (res.ok) { toast.success("Exclu\u00eddo"); load() }
+      if (res.ok) { toast.success("Excluído"); load() }
       else toast.error("Erro ao excluir")
     } catch { toast.error("Erro ao excluir") }
   }
@@ -173,7 +173,7 @@ export default function MerendaPage() {
         body: JSON.stringify({ ids: Array.from(selected) }),
       })
       if (res.ok) {
-        toast.success(`${selected.size} produto(s) exclu\u00eddo(s)`)
+        toast.success(`${selected.size} produto(s) excluído(s)`)
         setSelected(new Set()); load()
       } else toast.error("Erro ao excluir")
     } catch { toast.error("Erro ao excluir") }
@@ -236,7 +236,7 @@ export default function MerendaPage() {
       })
       const data = await res.json()
       if (res.ok) {
-        toast.success(`${data.deleted} produto(s) exclu\u00eddos!`)
+        toast.success(`${data.deleted} produto(s) excluídos!`)
         setShowDeleteAll(false); setDeleteConfirmText(""); load()
       } else { toast.error("Erro ao excluir") }
     } catch { toast.error("Erro ao excluir") }
@@ -268,7 +268,7 @@ export default function MerendaPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gradient tracking-tight">Merenda Escolar</h1>
-          <p className="text-sm text-white/30 mt-1">Gest\u00e3o de produtos e validades</p>
+          <p className="text-sm text-white/30 mt-1">Gestão de produtos e validades</p>
         </div>
         <div className="flex gap-2">
           {/* Mobile: single actions button */}
@@ -492,7 +492,7 @@ export default function MerendaPage() {
                     <th className="text-left py-3 pr-4">Validade</th>
                     <th className="text-center py-3 pr-4">Qtd</th>
                     <th className="text-left py-3 pr-4">Status</th>
-                    <th className="text-right py-3 pr-4">A\u00e7\u00e3o</th>
+                    <th className="text-right py-3 pr-4">Ação</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -553,7 +553,7 @@ export default function MerendaPage() {
               </div>
               <h3 className="text-lg font-bold text-white/90 mb-2">Deletar Tudo?</h3>
               <p className="text-sm text-white/40 mb-5">
-                Essa a\u00e7\u00e3o vai excluir <strong className="text-red-400">todos os {stats.total} produto(s)</strong> permanentemente. N\u00e3o tem volta.
+                Essa ação vai excluir <strong className="text-red-400">todos os {stats.total} produto(s)</strong> permanentemente. Não tem volta.
               </p>
               <p className="text-xs text-white/30 font-mono mb-2">Digite <strong className="text-neon-cyan">DELETAR</strong> para confirmar</p>
               <input value={deleteConfirmText} onChange={(e) => setDeleteConfirmText(e.target.value)}

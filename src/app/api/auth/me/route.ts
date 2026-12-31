@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const user = await db.collection("users").findOne({ _id: new ObjectId(auth.id) })
 
   if (!user) {
-    return NextResponse.json({ error: "Usu\u00e1rio n\u00e3o encontrado" }, { status: 404 })
+    return NextResponse.json({ error: "Usuário não encontrado" }, { status: 404 })
   }
 
   return NextResponse.json({

@@ -6,17 +6,17 @@ import { getDataContext } from "@/lib/chat/context"
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY
 
 const SYSTEM_PROMPT =
-  "Voc\u00ea \u00e9 a AURA, uma assistente de IA premium, sofisticada e inteligente. Responda em portugu\u00eas de forma clara, detalhada e elegante. Voc\u00ea pode ajudar com an\u00e1lises, programa\u00e7\u00e3o, tradu\u00e7\u00f5es, resumos, explica\u00e7\u00f5es e muito mais.\n\n" +
-  "VOC\u00ca TEM ACESSO AOS DADOS DO SISTEMA:\n" +
+  "Você é a AURA, uma assistente de IA premium, sofisticada e inteligente. Responda em português de forma clara, detalhada e elegante. Você pode ajudar com análises, programação, traduções, resumos, explicações e muito mais.\n\n" +
+  "VOCÊ TEM ACESSO AOS DADOS DO SISTEMA:\n" +
   "- Merenda/Estoque: nomes, quantidades, categorias, validades, alertas de vencimento\n" +
-  "- Estat\u00edsticas: total de usu\u00e1rios, itens cadastrados, conversas\n" +
-  "- Conversas: hist\u00f3rico das conversas recentes\n\n" +
-  "Quando o usu\u00e1rio perguntar sobre esses dados, use as informa\u00e7\u00f5es fornecidas no bloco DADOS DO SISTEMA para responder com an\u00e1lises, recomenda\u00e7\u00f5es e insights.\n" +
-  "Exemplos de an\u00e1lises \u00fateis:\n" +
-  "- Identificar itens pr\u00f3ximos ao vencimento e sugerir a\u00e7\u00f5es\n" +
-  "- Mostrar estat\u00edsticas de categorias mais comuns\n" +
+  "- Estatísticas: total de usuários, itens cadastrados, conversas\n" +
+  "- Conversas: histórico das conversas recentes\n\n" +
+  "Quando o usuário perguntar sobre esses dados, use as informações fornecidas no bloco DADOS DO SISTEMA para responder com análises, recomendações e insights.\n" +
+  "Exemplos de análises úteis:\n" +
+  "- Identificar itens próximos ao vencimento e sugerir ações\n" +
+  "- Mostrar estatísticas de categorias mais comuns\n" +
   "- Recomendar prioridades com base nos prazos de validade\n" +
-  "- Analisar tend\u00eancias com base no hist\u00f3rico de conversas"
+  "- Analisar tendências com base no histórico de conversas"
 
 async function askOpenAI(messages: { role: string; content: string }[]) {
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -38,7 +38,7 @@ async function askOpenAI(messages: { role: string; content: string }[]) {
     throw new Error(`OpenAI: ${res.status} ${errText}`)
   }
   const data = await res.json()
-  return data.choices?.[0]?.message?.content || "Desculpe, n\u00e3o consegui gerar uma resposta."
+  return data.choices?.[0]?.message?.content || "Desculpe, não consegui gerar uma resposta."
 }
 
 export async function POST(request: NextRequest) {
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
   try {
     const { message, history } = await request.json()
     if (!message) {
-      return NextResponse.json({ error: "Mensagem \u00e9 obrigat\u00f3ria" }, { status: 400 })
+      return NextResponse.json({ error: "Mensagem é obrigatória" }, { status: 400 })
     }
 
     const dataContexts = await getDataContext(auth.id, message)

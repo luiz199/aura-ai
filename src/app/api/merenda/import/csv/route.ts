@@ -9,12 +9,12 @@ export async function POST(request: NextRequest) {
   try {
     const { csv } = await request.json()
     if (!csv || typeof csv !== "string") {
-      return NextResponse.json({ error: "CSV obrigat\u00f3rio" }, { status: 400 })
+      return NextResponse.json({ error: "CSV obrigatório" }, { status: 400 })
     }
 
     const lines = csv.split("\n").map((l) => l.trim()).filter(Boolean)
     if (lines.length < 2) {
-      return NextResponse.json({ error: "CSV deve ter cabe\u00e7alho + dados" }, { status: 400 })
+      return NextResponse.json({ error: "CSV deve ter cabeçalho + dados" }, { status: 400 })
     }
 
     const header = lines[0].toLowerCase()

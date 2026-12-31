@@ -34,7 +34,7 @@ export default function AdminPage() {
   }, [token])
 
   const deleteUser = async (userId: string, nome: string) => {
-    if (!confirm(`Excluir usu\u00e1rio "${nome}"?`)) return
+    if (!confirm(`Excluir usuário "${nome}"?`)) return
     try {
       const res = await fetch("/api/admin/users", {
         method: "DELETE",
@@ -43,7 +43,7 @@ export default function AdminPage() {
       })
       if (res.ok) {
         setUsers((prev) => prev.filter((u) => u.id !== userId))
-        toast.success("Usu\u00e1rio exclu\u00eddo")
+        toast.success("Usuário excluído")
       } else {
         toast.error("Erro ao excluir")
       }
@@ -67,7 +67,7 @@ export default function AdminPage() {
       const data = await res.json()
       if (res.ok) {
         setUsers((prev) => [data, ...prev])
-        toast.success("Usu\u00e1rio criado!")
+        toast.success("Usuário criado!")
         setShowCreate(false)
         setNewUser({ nome: "", email: "", password: "", tipo: "user" })
       } else {
@@ -88,7 +88,7 @@ export default function AdminPage() {
     const a = document.createElement("a")
     a.href = url; a.download = `usuarios-${new Date().toISOString().split("T")[0]}.csv`
     a.click(); URL.revokeObjectURL(url)
-    toast.success("Usu\u00e1rios exportados!")
+    toast.success("Usuários exportados!")
   }
 
   if (user?.tipo !== "admin") {
@@ -111,7 +111,7 @@ export default function AdminPage() {
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => setShowCreate(true)} className="btn-neon text-xs px-4 py-2">
-            <Plus className="w-3 h-3" /> Criar Usu\u00e1rio
+            <Plus className="w-3 h-3" /> Criar Usuário
           </button>
           <button onClick={exportUsers} className="btn-neon text-xs px-4 py-2">
             <Download className="w-3 h-3" /> Exportar CSV
@@ -130,7 +130,7 @@ export default function AdminPage() {
               <Users className="w-4 h-4 text-white/70" />
             </div>
             <p className="text-2xl font-bold text-white">{users.length}</p>
-            <p className="text-xs text-white/30">Total de Usu\u00e1rios</p>
+            <p className="text-xs text-white/30">Total de Usuários</p>
           </div>
           <div className="glass-card p-4 border-l-2 border-neon-purple/20">
             <div className="p-2 rounded-xl bg-gradient-to-br from-neon-purple/20 to-transparent inline-block mb-3">
@@ -151,7 +151,7 @@ export default function AdminPage() {
               <Users className="w-4 h-4 text-white/70" />
             </div>
             <p className="text-2xl font-bold text-white">{users.filter((u) => u.tipo !== "admin").length}</p>
-            <p className="text-xs text-white/30">Usu\u00e1rios Comuns</p>
+            <p className="text-xs text-white/30">Usuários Comuns</p>
           </div>
         </div>
       )}
@@ -160,7 +160,7 @@ export default function AdminPage() {
         <TableSkeleton rows={6} />
       ) : (
         <div className="glass-card p-5">
-          <h3 className="text-sm font-semibold text-white/80 mb-4">Usu\u00e1rios</h3>
+          <h3 className="text-sm font-semibold text-white/80 mb-4">Usuários</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
@@ -169,7 +169,7 @@ export default function AdminPage() {
                   <th className="text-left py-2 pr-4 hidden sm:table-cell">Email</th>
                   <th className="text-left py-2 pr-4">Tipo</th>
                   <th className="text-left py-2 pr-4 hidden md:table-cell">Data</th>
-                  <th className="text-right py-2">A\u00e7\u00e3o</th>
+                  <th className="text-right py-2">Ação</th>
                 </tr>
               </thead>
               <tbody>
@@ -211,7 +211,7 @@ export default function AdminPage() {
             className="bg-dark-800/90 backdrop-blur-xl p-5 sm:p-6 w-full max-w-sm rounded-2xl border border-white/[0.06]"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="text-sm font-semibold text-white/80">Criar Usu\u00e1rio</h3>
+              <h3 className="text-sm font-semibold text-white/80">Criar Usuário</h3>
               <button onClick={() => { setShowCreate(false); setNewUser({ nome: "", email: "", password: "", tipo: "user" }) }}
                 className="text-white/20 hover:text-white/50 transition-colors p-1 min-h-[44px] min-w-[44px] flex items-center justify-center">
                 <X className="w-4 h-4" />
@@ -251,7 +251,7 @@ export default function AdminPage() {
                   <button type="button" onClick={() => setNewUser({ ...newUser, tipo: "user" })}
                     className={cn("flex-1 py-2.5 rounded-xl text-xs font-medium transition-all border",
                       newUser.tipo === "user" ? "bg-neon-cyan/10 border-neon-cyan/30 text-neon-cyan" : "bg-white/[0.03] border-white/[0.06] text-white/30 hover:text-white/50")}>
-                    Usu\u00e1rio
+                    Usuário
                   </button>
                   <button type="button" onClick={() => setNewUser({ ...newUser, tipo: "admin" })}
                     className={cn("flex-1 py-2.5 rounded-xl text-xs font-medium transition-all border",
@@ -265,7 +265,7 @@ export default function AdminPage() {
                 {creating ? (
                   <div className="w-4 h-4 border-2 border-white/30 border-t-transparent rounded-full animate-spin" />
                 ) : (
-                  <><Plus className="w-4 h-4" /> Criar Usu\u00e1rio</>
+                  <><Plus className="w-4 h-4" /> Criar Usuário</>
                 )}
               </button>
             </form>

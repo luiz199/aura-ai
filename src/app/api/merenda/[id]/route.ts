@@ -25,7 +25,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     )
 
     if (!result) {
-      return NextResponse.json({ error: "Produto n\u00e3o encontrado" }, { status: 404 })
+      return NextResponse.json({ error: "Produto não encontrado" }, { status: 404 })
     }
 
     return NextResponse.json({
@@ -50,10 +50,10 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
     const result = await db.collection("products").deleteOne({ _id: new ObjectId(id), userId: auth.id })
     if (result.deletedCount === 0) {
-      return NextResponse.json({ error: "Produto n\u00e3o encontrado" }, { status: 404 })
+      return NextResponse.json({ error: "Produto não encontrado" }, { status: 404 })
     }
 
-    return NextResponse.json({ message: "Produto exclu\u00eddo" })
+    return NextResponse.json({ message: "Produto excluído" })
   } catch {
     return NextResponse.json({ error: "Erro interno" }, { status: 500 })
   }

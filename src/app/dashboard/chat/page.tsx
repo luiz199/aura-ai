@@ -20,9 +20,9 @@ const AUTH_HEADER = () => ({ Authorization: `Bearer ${localStorage.getItem("aura
 
 const suggestions = [
   { icon: FileText, label: "Resumir documento", desc: "Resuma um texto ou PDF" },
-  { icon: Code, label: "Gerar c\u00f3digo", desc: "Criar fun\u00e7\u00e3o em Python/JS" },
+  { icon: Code, label: "Gerar código", desc: "Criar função em Python/JS" },
   { icon: Globe, label: "Traduzir texto", desc: "Traduzir entre idiomas" },
-  { icon: BookOpen, label: "Explicar conceito", desc: "Explica\u00e7\u00e3o detalhada" },
+  { icon: BookOpen, label: "Explicar conceito", desc: "Explicação detalhada" },
 ]
 
 export default function ChatPage() {
@@ -124,7 +124,7 @@ export default function ChatPage() {
     const thread: ChatThread = {
       id,
       title: `Chat ${threads.length + 1}`,
-      messages: [{ role: "assistant" as const, content: "Ol\u00e1! Sou a AURA, sua assistente de IA. Como posso ajud\u00e1-lo hoje?", timestamp: Date.now() }],
+      messages: [{ role: "assistant" as const, content: "Olá! Sou a AURA, sua assistente de IA. Como posso ajudá-lo hoje?", timestamp: Date.now() }],
       createdAt: Date.now(),
     }
     setThreads((prev) => [thread, ...prev])
@@ -169,7 +169,7 @@ export default function ChatPage() {
     }
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
     if (!SpeechRecognition) {
-      toast.error("Reconhecimento de voz n\u00e3o dispon\u00edvel neste navegador")
+      toast.error("Reconhecimento de voz não disponível neste navegador")
       return
     }
     const recognition = new SpeechRecognition()
@@ -181,7 +181,7 @@ export default function ChatPage() {
       const transcript = Array.from(event.results).map((r: any) => r[0].transcript).join("")
       setInput(transcript)
     }
-    recognition.onerror = () => { setIsListening(false); toast.error("Erro ao capturar \u00e1udio") }
+    recognition.onerror = () => { setIsListening(false); toast.error("Erro ao capturar áudio") }
     recognition.onend = () => setIsListening(false)
     recognition.start()
     setIsListening(true)
@@ -213,7 +213,7 @@ export default function ChatPage() {
             body: JSON.stringify({ image: base64 }),
           })
           const data = await res.json()
-          addMessage({ role: "assistant", content: data.description || "N\u00e3o foi poss\u00edvel analisar.", timestamp: Date.now() })
+          addMessage({ role: "assistant", content: data.description || "Não foi possível analisar.", timestamp: Date.now() })
         } catch {
           addMessage({ role: "assistant", content: "Erro ao analisar imagem.", timestamp: Date.now() })
         } finally {
@@ -247,7 +247,7 @@ export default function ChatPage() {
 
     if (!threadId) {
       const id = crypto.randomUUID()
-      setThreads([{ id, title: msg.slice(0, 40), messages: [{ role: "assistant", content: "Ol\u00e1!", timestamp: Date.now() }], createdAt: Date.now() }])
+      setThreads([{ id, title: msg.slice(0, 40), messages: [{ role: "assistant", content: "Olá!", timestamp: Date.now() }], createdAt: Date.now() }])
       setActiveThread(id)
     }
 
@@ -264,7 +264,7 @@ export default function ChatPage() {
       const data = await res.json()
       addMessage({ role: "assistant", content: data.response || data.error || "Desculpe, houve um erro.", timestamp: Date.now() })
     } catch {
-      addMessage({ role: "assistant", content: "Erro de conex\u00e3o.", timestamp: Date.now() })
+      addMessage({ role: "assistant", content: "Erro de conexão.", timestamp: Date.now() })
     } finally {
       setIsTyping(false)
     }
@@ -279,7 +279,7 @@ export default function ChatPage() {
 
   const exportChat = useCallback(() => {
     if (activeMessages.length === 0) return
-    const text = activeMessages.map((m) => `[${m.role === "user" ? "Voc\u00ea" : "AURA"}] ${m.content}`).join("\n\n")
+    const text = activeMessages.map((m) => `[${m.role === "user" ? "Você" : "AURA"}] ${m.content}`).join("\n\n")
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
@@ -432,7 +432,7 @@ export default function ChatPage() {
           <div className="glass rounded-2xl p-1.5 flex items-center gap-2 border border-white/[0.06]">
             <button onClick={toggleVoice}
               className={cn("p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-all", isListening ? "bg-neon-pink/20 text-neon-pink" : "hover:bg-white/[0.04] text-white/20 hover:text-white/50")}
-              aria-label={isListening ? "Parar grava\u00e7\u00e3o" : "Comando de voz"}
+              aria-label={isListening ? "Parar gravação" : "Comando de voz"}
             >
               {isListening ? <StopCircle className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
             </button>
@@ -463,7 +463,7 @@ export default function ChatPage() {
         {/* Suggestions sidebar */}
         <div className="hidden xl:flex flex-col w-60 flex-shrink-0">
           <div className="glass-card p-4 space-y-3">
-            <p className="text-[10px] text-white/30 uppercase tracking-widest font-mono">{t?.chat?.sugestoes || "Sugest\u00f5es"}</p>
+            <p className="text-[10px] text-white/30 uppercase tracking-widest font-mono">{t?.chat?.sugestoes || "Sugestões"}</p>
             {suggestions.map((s, i) => (
               <button key={i} className="w-full flex items-start gap-3 p-3 rounded-xl glass-hover text-left transition-all group"
                 onClick={() => handleSend(s.label)}

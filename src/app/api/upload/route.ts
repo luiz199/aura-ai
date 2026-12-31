@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (file.size > MAX_SIZE) {
-      return NextResponse.json({ error: "Arquivo muito grande. M\u00e1ximo 10MB" }, { status: 400 })
+      return NextResponse.json({ error: "Arquivo muito grande. Máximo 10MB" }, { status: 400 })
     }
 
     const bytes = await file.arrayBuffer()

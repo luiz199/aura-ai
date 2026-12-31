@@ -29,19 +29,19 @@ export async function requireAuth(request: Request): Promise<AuthUser | NextResp
   const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null
 
   if (!token) {
-    return NextResponse.json({ error: "Token n\u00e3o fornecido" }, { status: 401 }) as any
+    return NextResponse.json({ error: "Token não fornecido" }, { status: 401 }) as any
   }
 
   const decoded = verifyToken(token)
   if (!decoded) {
-    return NextResponse.json({ error: "Token inv\u00e1lido" }, { status: 401 }) as any
+    return NextResponse.json({ error: "Token inválido" }, { status: 401 }) as any
   }
 
   const db = await getDB()
   const user = await db.collection("users").findOne({ _id: new ObjectId(decoded.id) })
 
   if (!user) {
-    return NextResponse.json({ error: "Usu\u00e1rio n\u00e3o encontrado" }, { status: 401 }) as any
+    return NextResponse.json({ error: "Usuário não encontrado" }, { status: 401 }) as any
   }
 
   return {

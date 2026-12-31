@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     const { token, password } = await request.json()
 
     if (!token || !password) {
-      return NextResponse.json({ error: "Token e nova senha obrigat\u00f3rios" }, { status: 400 })
+      return NextResponse.json({ error: "Token e nova senha obrigatórios" }, { status: 400 })
     }
 
     if (password.length < 6) {
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
 
     const decoded = jwt.verify(token, JWT_SECRET) as { id: string; purpose: string }
     if (decoded.purpose !== "reset") {
-      return NextResponse.json({ error: "Token inv\u00e1lido" }, { status: 400 })
+      return NextResponse.json({ error: "Token inválido" }, { status: 400 })
     }
 
     const db = await getDB()
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     })
 
     if (!user) {
-      return NextResponse.json({ error: "Token inv\u00e1lido ou expirado" }, { status: 400 })
+      return NextResponse.json({ error: "Token inválido ou expirado" }, { status: 400 })
     }
 
     const hashedPassword = await bcrypt.hash(password, 10)
@@ -42,6 +42,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ message: "Senha redefinida com sucesso!" })
   } catch {
-    return NextResponse.json({ error: "Token inv\u00e1lido ou expirado" }, { status: 400 })
+    return NextResponse.json({ error: "Token inválido ou expirado" }, { status: 400 })
   }
 }

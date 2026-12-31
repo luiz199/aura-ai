@@ -18,9 +18,9 @@ const themes = [
 ]
 
 const languages = [
-  { code: "pt-BR", name: "Portugu\u00eas (Brasil)", flag: "\ud83c\udde7\ud83c\uddf7" },
+  { code: "pt-BR", name: "Português (Brasil)", flag: "\ud83c\udde7\ud83c\uddf7" },
   { code: "en-US", name: "English (US)", flag: "\ud83c\uddfa\ud83c\uddf8" },
-  { code: "es", name: "Espa\u00f1ol", flag: "\ud83c\uddea\ud83c\uddf8" },
+  { code: "es", name: "Español", flag: "\ud83c\uddea\ud83c\uddf8" },
 ]
 
 export default function ConfiguracoesPage() {
@@ -39,7 +39,7 @@ export default function ConfiguracoesPage() {
           body: JSON.stringify({ nome }),
         })
       }
-      toast.success("Configura\u00e7\u00f5es salvas!")
+      toast.success("Configurações salvas!")
     } catch {
       toast.error("Erro ao salvar")
     } finally {
@@ -50,8 +50,8 @@ export default function ConfiguracoesPage() {
   return (
     <div className="space-y-8 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold text-gradient tracking-tight">{t?.settings?.title || "Configura\u00e7\u00f5es"}</h1>
-        <p className="text-sm text-white/30 mt-1">{t?.settings?.subtitle || "Personalize sua experi\u00eancia com a AURA"}</p>
+        <h1 className="text-2xl font-bold text-gradient tracking-tight">{t?.settings?.title || "Configurações"}</h1>
+        <p className="text-sm text-white/30 mt-1">{t?.settings?.subtitle || "Personalize sua experiência com a AURA"}</p>
       </div>
 
       {/* Profile */}
@@ -61,7 +61,7 @@ export default function ConfiguracoesPage() {
             <User className="w-7 h-7 text-neon-cyan/60" />
           </div>
           <div className="flex-1">
-            <p className="text-base font-semibold text-white/80">{user?.nome || "Usu\u00e1rio"}</p>
+            <p className="text-base font-semibold text-white/80">{user?.nome || "Usuário"}</p>
             <p className="text-xs text-white/30">{user?.email}</p>
           </div>
         </div>
@@ -124,11 +124,11 @@ export default function ConfiguracoesPage() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="glass-card p-5 sm:p-6">
         <div className="flex items-center gap-2 mb-5">
           <Bell className="w-4 h-4 text-neon-cyan/60" />
-          <h3 className="text-sm font-semibold text-white/70">{t?.settings?.preferences || "Prefer\u00eancias"}</h3>
+          <h3 className="text-sm font-semibold text-white/70">{t?.settings?.preferences || "Preferências"}</h3>
         </div>
         <div className="space-y-4">
           {[
-            { label: t?.settings?.notifications || "Notifica\u00e7\u00f5es", desc: "Receber alertas de atividades", icon: Bell, key: "notifications" },
+            { label: t?.settings?.notifications || "Notificações", desc: "Receber alertas de atividades", icon: Bell, key: "notifications" },
             { label: t?.settings?.sound || "Som", desc: "Efeitos sonoros da interface", icon: Volume2, key: "sound" },
             { label: t?.settings?.autosave || "Auto-save", desc: "Salvar conversas automaticamente", icon: HardDrive, key: "autosave" },
           ].map((item) => (
@@ -167,7 +167,7 @@ export default function ConfiguracoesPage() {
           {saving ? (
             <div className="w-4 h-4 border-2 border-neon-cyan border-t-transparent rounded-full animate-spin" />
           ) : (
-            <><Sparkles className="w-4 h-4" /> {t?.settings?.save || "Salvar Configura\u00e7\u00f5es"}</>
+            <><Sparkles className="w-4 h-4" /> {t?.settings?.save || "Salvar Configurações"}</>
           )}
         </button>
       </motion.div>

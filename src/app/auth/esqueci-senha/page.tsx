@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
             <Sparkles className="w-8 h-8 text-neon-cyan" />
           </div>
           <h1 className="text-3xl font-bold text-gradient">AURA AI</h1>
-          <p className="text-sm text-white/30 mt-1">{t?.app?.subtitle || "Intelig\u00eancia Artificial Premium"}</p>
+          <p className="text-sm text-white/30 mt-1">{t?.app?.subtitle || "Inteligência Artificial Premium"}</p>
         </div>
 
         {sent ? (
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
             <div className="w-12 h-12 mx-auto rounded-full bg-neon-green/10 flex items-center justify-center">
               <CheckCircle className="w-6 h-6 text-neon-green" />
             </div>
-            <p className="text-white/70 text-sm">{t?.auth?.linkEnviado || "Se o email existir, voc\u00ea receber\u00e1 o link de recupera\u00e7\u00e3o."}</p>
+            <p className="text-white/70 text-sm">{t?.auth?.linkEnviado || "Se o email existir, você receberá o link de recuperação."}</p>
             <Link href="/" className="inline-flex items-center gap-2 text-xs text-neon-cyan hover:text-neon-cyan/70 transition-colors">
               <ArrowLeft className="w-3 h-3" /> {t?.auth?.voltarLogin || "Voltar ao login"}
             </Link>
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-neon-cyan border-t-transparent rounded-full animate-spin" />
               ) : (
-                t?.auth?.enviarLink || "Enviar link de recupera\u00e7\u00e3o"
+                t?.auth?.enviarLink || "Enviar link de recuperação"
               )}
             </button>
             <Link href="/" className="flex items-center justify-center gap-2 text-xs text-white/30 hover:text-white/50 transition-colors">

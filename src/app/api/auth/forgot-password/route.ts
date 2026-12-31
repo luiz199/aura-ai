@@ -8,14 +8,14 @@ export async function POST(request: NextRequest) {
   try {
     const { email } = await request.json()
     if (!email) {
-      return NextResponse.json({ error: "Email obrigat\u00f3rio" }, { status: 400 })
+      return NextResponse.json({ error: "Email obrigatório" }, { status: 400 })
     }
 
     const db = await getDB()
     const user = await db.collection("users").findOne({ email })
 
     if (!user) {
-      return NextResponse.json({ message: "Se o email existir, voc\u00ea receber\u00e1 o link de recupera\u00e7\u00e3o." })
+      return NextResponse.json({ message: "Se o email existir, você receberá o link de recuperação." })
     }
 
     const token = jwt.sign({ id: user._id.toString(), purpose: "reset" }, JWT_SECRET, { expiresIn: "15m" })
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     const resetLink = `${request.nextUrl.origin}/auth/redefinir-senha?token=${token}`
 
     return NextResponse.json({
-      message: "Se o email existir, voc\u00ea receber\u00e1 o link de recupera\u00e7\u00e3o.",
+      message: "Se o email existir, você receberá o link de recuperação.",
       resetLink,
     })
   } catch {

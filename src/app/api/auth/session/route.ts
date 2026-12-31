@@ -8,12 +8,12 @@ export async function DELETE(request: NextRequest) {
   const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null
 
   if (!token) {
-    return NextResponse.json({ error: "N\u00e3o autenticado" }, { status: 401 })
+    return NextResponse.json({ error: "Não autenticado" }, { status: 401 })
   }
 
   const decoded = verifyToken(token)
   if (!decoded) {
-    return NextResponse.json({ error: "Token inv\u00e1lido" }, { status: 401 })
+    return NextResponse.json({ error: "Token inválido" }, { status: 401 })
   }
 
   try {

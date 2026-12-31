@@ -77,7 +77,7 @@ export async function PATCH(request: NextRequest) {
   try {
     const { userId, tipo } = await request.json()
     if (!userId || !tipo) {
-      return NextResponse.json({ error: "userId e tipo obrigat\u00f3rios" }, { status: 400 })
+      return NextResponse.json({ error: "userId e tipo obrigatórios" }, { status: 400 })
     }
     const db = await getDB()
     const { ObjectId } = require("mongodb")
@@ -95,7 +95,7 @@ export async function DELETE(request: NextRequest) {
   const auth = await requireAuth(request)
   if (auth instanceof NextResponse) return auth
   if (auth.tipo !== "admin") {
-    return NextResponse.json({ error: "N\u00e3o autorizado" }, { status: 403 })
+    return NextResponse.json({ error: "Não autorizado" }, { status: 403 })
   }
 
   try {
